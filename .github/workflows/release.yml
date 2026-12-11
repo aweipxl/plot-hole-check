@@ -1,0 +1,47 @@
+name: Release
+
+# 打 tag 时自动构建单文件离线版并挂到 Release 上。
+# 作者只需要去 /releases/latest 下载一个 zip，解压后双击即可使用。
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 构建单文件离线版
+        run: npm run build:single
+
+      - name: 打包
+        run: |
+          cd dist-single
+          zip -9 "../plot-hole-check-${GITHUB_REF_NAME}.zip" "伏笔查.html"
+
+      - name: 发布
+        uses: softprops/action-gh-release@v2
+        with:
+          files: plot-hole-check-*.zip
+          body: |
+            ## 下载即用（不需要装任何东西）
+
+            1. 下载下面的 `plot-hole-check-*.zip`
+            2. 解压，得到一个 `伏笔查.html`
+            3. 双击它，用 Chrome 或 Edge 打开
+
+            草稿与设定只存本机，工具不联网、不上传、不生成正文。
+            详细步骤见压缩包里的 `使用说明.txt`。
