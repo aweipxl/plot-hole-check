@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
 const html = 'dist-single/伏笔查.html';
-const note = 'release/使用说明.txt';
+const note = 'docs/离线版使用说明.txt';
 const out = `release/plot-hole-check-v${pkg.version}.zip`;
 
 if (!fs.existsSync(html)) {
