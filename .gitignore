@@ -7,3 +7,5 @@ dist-ssr/
 Thumbs.db
 npm-debug.log*
 tmp-perf/
+dist-single/
+release/
