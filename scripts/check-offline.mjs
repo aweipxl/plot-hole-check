@@ -17,6 +17,8 @@ const ALLOWED_DEV = new Set([
   'vite',
   'vitest',
   'playwright',
+  // 构建期插件：只负责把产物内联成单文件，不进运行时包
+  'vite-plugin-singlefile',
 ]);
 
 const FORBIDDEN = [
