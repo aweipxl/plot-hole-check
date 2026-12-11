@@ -8,10 +8,13 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --config vite.config.single.ts && node scripts/build-single.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "verify:offline": "node scripts/check-offline.mjs",
-    "shots": "node scripts/shots.mjs"
+    "shots": "node scripts/shots.mjs",
+    "verify:single": "node scripts/verify-single.mjs",
+    "release:pack": "npm run build:single && node scripts/pack-release.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -24,6 +27,7 @@
     "playwright": "^1.66.0",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
+    "vite-plugin-singlefile": "^2.3.4",
     "vitest": "^2.1.8"
   }
 }
