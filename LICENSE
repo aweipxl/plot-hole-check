@@ -1,0 +1,62 @@
+MIT License
+
+Copyright (c) 2026 plot-hole-check contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+免责条款 / Disclaimer
+
+1. 本工具输出的是「疑似问题」，不是「确定的错误」。所有判定基于用户自行填写的卡片字段，
+   卡片本身可能不准确、不完整或已过期。最终判断权与修改权完全属于作者。
+
+2. 本工具不生成、不续写、不润色任何正文。它只做字符串匹配与字段比对。
+
+3. 本工具不采集任何使用数据，不含遥测，不发起网络请求。草稿与卡片只在用户本机内存与
+   浏览器本地存储中处理。用户导出的 JSON 文件由用户自行保管，其安全性、备份与合规性
+   由用户负责。
+
+4. 本工具按「现状」提供，不附带任何明示或暗示的担保，包括但不限于对特定用途适用性、
+   准确性、无中断或无错误的担保。因使用本工具产生的任何直接或间接损失，作者与贡献者
+   不承担责任。
+
+5. 本工具可能漏报。未被卡片覆盖的人物、伏笔与时间线，工具不会主动发现。请勿将检查结果
+   作为稿件正确性的唯一依据。
+
+---
+
+1. This tool reports SUSPECTED issues, not confirmed errors. Every finding derives from
+   user-authored card fields, which may be inaccurate, incomplete, or outdated. The author
+   retains full judgment and editing authority.
+
+2. This tool does not generate, continue, or rewrite any prose. It performs string matching
+   and field comparison only.
+
+3. This tool collects no usage data, contains no telemetry, and makes no network requests.
+   Drafts and cards are processed in local memory and browser local storage only. Exported
+   JSON files are the user's responsibility to store, back up, and keep compliant.
+
+4. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL THE
+   AUTHORS OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM
+   THE USE OF THE SOFTWARE.
+
+5. This tool can miss issues. Characters, foreshadowing, and timeline entries not covered by
+   cards will not be detected. Do not treat the output as the sole basis for manuscript
+   correctness.
