@@ -53,8 +53,8 @@ Excel 设定表能记，但它不会去读正文。AI 能读，但你要把 40 �
 ### 路径 B · 下载离线版，双击就能用（不联网）
 
 1. 打开 [Releases](https://github.com/aweipxl/plot-hole-check/releases/latest)，下载 `plot-hole-check-v*.zip`（约 74 KB）
-2. 解压，得到 `伏笔查.html` 一个文件（约 217 KB）
-3. 双击它，Chrome 或 Edge 会打开页面。就这样，没有安装程序
+2. 解压，得到 `伏笔查.html`（约 217 KB）和一份 `使用说明.txt`
+3. 双击 `伏笔查.html`，Chrome 或 Edge 会打开页面。就这样，没有安装程序
 
 这个版本的 JS 和 CSS 全部内联在一个 HTML 里，**双击打开就能跑**，不依赖任何本地服务，也不联网。想验证：打开后按 `F12` → `Network`，拖稿、检查、导出全程是空的。
 
@@ -289,6 +289,7 @@ src/
   components/         UI
   utils/file.ts       文件读取（UTF-8 / GBK 自动回退）
 tests/core.test.ts    21 个用例
+docs/离线版使用说明.txt  随发布包分发给作者
 scripts/
   check-offline.mjs   离线三道检查
   build-single.mjs    整理单文件产物 + 外链断言
@@ -337,7 +338,7 @@ It reads your local draft (`.txt` / `.md`) and a set of Markdown cards with fron
 Three ways in, none of them needs a runtime:
 
 1. **Online**: open `https://aweipxl.github.io/plot-hole-check/` in Chrome or Edge, click "Load sample", then "Check"
-2. **Download**: grab the zip from [Releases](https://github.com/aweipxl/plot-hole-check/releases/latest), unzip, double-click `伏笔查.html`. JS and CSS are inlined into that single file, so it runs straight from `file://` with no server and no network
+2. **Download**: grab the zip from [Releases](https://github.com/aweipxl/plot-hole-check/releases/latest), unzip, double-click `伏笔查.html` (a `使用说明.txt` is included). JS and CSS are inlined into that single file, so it runs straight from `file://` with no server and no network
 3. **From source**: `npm install && npm run dev`, or `npm run build:single` to produce the same single-file build
 
 The single-file build is verified in CI by opening it over `file://` in Chromium and asserting the app mounts, with zero outbound requests and zero page errors.
