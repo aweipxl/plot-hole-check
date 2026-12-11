@@ -4,6 +4,7 @@
 Find self-contradictions in character status, timeline, foreshadowing and half-finished renames across a long Chinese manuscript.
 
 [![CI](https://github.com/aweipxl/plot-hole-check/actions/workflows/ci.yml/badge.svg)](https://github.com/aweipxl/plot-hole-check/actions)
+[![Download](https://img.shields.io/badge/download-offline%20single%20file-C9A24B)](https://github.com/aweipxl/plot-hole-check/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Offline](https://img.shields.io/badge/network-zero%20requests-success)](#离线保证)
 
@@ -36,9 +37,11 @@ Excel 设定表能记，但它不会去读正文。AI 能读，但你要把 40 �
 
 ---
 
-## 30 秒上手
+## 怎么拿到它
 
-### 路径 A：不装任何东西
+三条路，按你的情况选。网文作者走 A 或 B 就够了，都不用装任何东西。
+
+### 路径 A · 在线用（最快，30 秒看到效果）
 
 1. 用 Chrome 或 Edge 打开 `https://aweipxl.github.io/plot-hole-check/`
 2. 点「载入示例，先看效果」，36 章示例立刻出现在眼前
@@ -47,16 +50,29 @@ Excel 设定表能记，但它不会去读正文。AI 能读，但你要把 40 �
 
 不用注册，不用配置，不用读文档。
 
-### 路径 B：本地跑
+### 路径 B · 下载离线版，双击就能用（不联网）
+
+1. 打开 [Releases](https://github.com/aweipxl/plot-hole-check/releases/latest)，下载 `plot-hole-check-v*.zip`（约 74 KB）
+2. 解压，得到 `伏笔查.html` 一个文件（约 217 KB）
+3. 双击它，Chrome 或 Edge 会打开页面。就这样，没有安装程序
+
+这个版本的 JS 和 CSS 全部内联在一个 HTML 里，**双击打开就能跑**，不依赖任何本地服务，也不联网。想验证：打开后按 `F12` → `Network`，拖稿、检查、导出全程是空的。
+
+> 草稿不会保存。关掉页面再打开，需要把草稿重新拖进来；人物卡、伏笔卡和「已忽略」记录会留在浏览器里。换电脑时用 JSON 导出带走。
+
+### 路径 C · 源码跑（要改代码，或自己构建）
 
 ```bash
 git clone https://github.com/aweipxl/plot-hole-check.git
 cd plot-hole-check
 npm install
-npm run dev          # 打开 http://127.0.0.1:5180
+npm run dev            # 开发服务器 http://127.0.0.1:5180
+npm run build          # 常规构建，产物在 dist/
+npm run build:single   # 单文件离线版，产物在 dist-single/伏笔查.html
+npm run release:pack   # 单文件版 + 使用说明打成 release/plot-hole-check-v*.zip
 ```
 
-> ⚠️ 必须用 `localhost` / `127.0.0.1` 或 `https` 打开。`file://` 下浏览器会拦截文件夹授权，直接双击 `index.html` 打不开。
+CI 里有一条专门跑 `file://` 的检查：把单文件产物用 `file://` 协议在 Chromium 里打开，走完「载入示例 → 检查 → 刷新」，断言 React 挂载成功、外部请求 0、页面错误 0。双击能不能用这件事，不靠嘴说。
 
 ### 用你自己的稿子
 
@@ -210,19 +226,20 @@ npm run verify:offline
 ## 数据与隐私
 
 - 所有解析在浏览器内存中完成，不落盘、不上传
-- 授权文件夹用浏览器原生 `File System Access API`，权限由你在系统弹窗里授予，可随时撤销
+- 导入靠拖拽和 `<input type="file">`，没有申请任何文件系统常驻权限，不需要授权文件夹
 - 卡片与误报白名单存在浏览器 localStorage，刷新不丢；正文不存，每次重新导入
 - 导出 JSON 是唯一的持久化格式，可以放进你自己的 Git 仓库，也可以重新导入
+- 离线版（单文件 HTML）同样如此：跑在本机文件上，没有任何服务端
 
 ---
 
 ## 浏览器支持
 
-| 浏览器 | 拖拽导入 | 文件夹授权 | 状态 |
+| 浏览器 | 拖文件 | 拖文件夹 | 状态 |
 |---|---|---|---|
-| Chrome / Edge 115+ | ✅ | ✅ | 完整支持 |
-| Firefox | ✅ | ❌ | 仅导入导出，不做兼容承诺 |
-| Safari | ✅ | ❌ | 仅导入导出，不做兼容承诺 |
+| Chrome / Edge 115+ | ✅ | ✅ | 完整支持，在线版与离线版均可 |
+| Firefox | ✅ | ⚠️ 不可靠 | 拖文件夹走 `webkitGetAsEntry`，非标准，不做承诺 |
+| Safari | ✅ | ⚠️ 不可靠 | 同上 |
 
 ---
 
@@ -274,6 +291,9 @@ src/
 tests/core.test.ts    21 个用例
 scripts/
   check-offline.mjs   离线三道检查
+  build-single.mjs    整理单文件产物 + 外链断言
+  verify-single.mjs   file:// 双击可用性实测
+  pack-release.mjs    打离线发布包
   shots.mjs           截图
 ```
 
@@ -314,9 +334,15 @@ It reads your local draft (`.txt` / `.md`) and a set of Markdown cards with fron
 
 ### Quick start
 
-1. Open `https://aweipxl.github.io/plot-hole-check/` in Chrome or Edge
-2. Click "Load sample" to see 36 chapters and 4 detected issues
-3. Or drag in your own draft folder, create a card, click Check
+Three ways in, none of them needs a runtime:
+
+1. **Online**: open `https://aweipxl.github.io/plot-hole-check/` in Chrome or Edge, click "Load sample", then "Check"
+2. **Download**: grab the zip from [Releases](https://github.com/aweipxl/plot-hole-check/releases/latest), unzip, double-click `伏笔查.html`. JS and CSS are inlined into that single file, so it runs straight from `file://` with no server and no network
+3. **From source**: `npm install && npm run dev`, or `npm run build:single` to produce the same single-file build
+
+The single-file build is verified in CI by opening it over `file://` in Chromium and asserting the app mounts, with zero outbound requests and zero page errors.
+
+Drafts are not persisted (re-import each session); cards and the ignore-list live in the browser's localStorage.
 
 ### Card format
 
