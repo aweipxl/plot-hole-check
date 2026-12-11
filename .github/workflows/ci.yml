@@ -33,3 +33,9 @@ jobs:
 
       - name: 离线三道检查
         run: npm run verify:offline
+
+      - name: 构建单文件离线版
+        run: npm run build:single
+
+      - name: 验证 file:// 双击可用
+        run: node scripts/verify-single.mjs
