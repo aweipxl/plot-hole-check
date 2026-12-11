@@ -30,7 +30,8 @@ jobs:
       - name: 打包
         run: |
           cd dist-single
-          zip -9 "../plot-hole-check-${GITHUB_REF_NAME}.zip" "伏笔查.html"
+          cp "../docs/离线版使用说明.txt" "使用说明.txt"
+          zip -9 "../plot-hole-check-${GITHUB_REF_NAME}.zip" "伏笔查.html" "使用说明.txt"
 
       - name: 发布
         uses: softprops/action-gh-release@v2
